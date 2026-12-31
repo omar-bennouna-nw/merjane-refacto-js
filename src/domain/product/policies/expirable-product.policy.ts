@@ -1,11 +1,8 @@
 import {type ProductPolicy} from '../product-policy.js';
 
-export const expirableProductPolicy: ProductPolicy = (product, now) => {
-	const {available} = product;
-	// An expirable product always has an expiry date. If it is missing, it compares as a date in the past.
-	const expiryDate = product.expiryDate!;
-
-	const isExpired = expiryDate <= now;
+export const expirableProductPolicy: ProductPolicy = ({available, expiryDate}, now) => {
+	// An expirable product always has an expiry date. Without one, it is considered as expired.
+	const isExpired = expiryDate === null || expiryDate <= now;
 	if (!isExpired && available > 0) {
 		return {available: available - 1};
 	}

@@ -20,12 +20,12 @@ type DatabaseMockContext = {
 	close: () => void;
 };
 
-export async function cleanAllLooseDatabases(prefix: string) {
+export async function cleanAllLooseDatabases(prefix: string): Promise<void> {
 	const entries = await fg([`${prefix}*.db`]);
 	await Promise.all(entries.map(async entry => cleanUp(entry)));
 }
 
-export async function cleanUp(databaseName: string) {
+export async function cleanUp(databaseName: string): Promise<void> {
 	await rm(databaseName, {force: true});
 }
 

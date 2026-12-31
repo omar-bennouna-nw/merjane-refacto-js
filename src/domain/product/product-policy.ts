@@ -3,7 +3,7 @@ import {type Product} from './product.js';
 export type ProductNotification =
 	| {type: 'DELAY'; leadTime: number}
 	| {type: 'OUT_OF_STOCK'}
-	| {type: 'EXPIRATION'; expiryDate: Date};
+	| {type: 'EXPIRATION'; expiryDate: Product['expiryDate']};
 
 /** What must happen to a product once it has been ordered. */
 export type ProductDecision = {

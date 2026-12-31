@@ -5,7 +5,7 @@ import {
 import {ProductRepository} from './product.repository.js';
 import {products} from '@/db/schema.js';
 import {type Database} from '@/db/type.js';
-import {createDatabaseMock, cleanUp} from '@/utils/test-utils/database-tools.ts.js';
+import {createDatabaseMock, cleanUp} from '@/utils/test-utils/database-tools.js';
 import {buildProduct} from '@/utils/test-utils/product.fixture.js';
 
 describe('ProductRepository', () => {

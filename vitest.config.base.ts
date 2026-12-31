@@ -1,16 +1,20 @@
 import {resolve} from 'node:path';
-import {type UserConfig} from 'vitest/config';
+import {type ViteUserConfig} from 'vitest/config';
 
-export const baseConfig: UserConfig = {
+export const baseConfig: ViteUserConfig = {
 	test: {
 		reporters: ['default', 'html'],
 		coverage: {
 			provider: 'v8',
-			all: true,
+			include: ['src/**/*.ts'],
 		},
 		root: resolve(import.meta.dirname),
 		globals: true,
-		watchExclude: ['coverage', 'html/**', '**/*.db'],
+	},
+	server: {
+		watch: {
+			ignored: ['**/coverage/**', '**/html/**', '**/*.db'],
+		},
 	},
 	resolve: {
 		alias: {

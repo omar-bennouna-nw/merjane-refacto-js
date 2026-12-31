@@ -3,6 +3,9 @@ import {dotEnvConvict} from './convict.js';
 export const ENVS = ['LOCAL', 'DEV', 'PREPROD', 'PROD', 'TEST'] as const;
 export type EnvType = (typeof ENVS)[number];
 
+export const LOG_LEVELS = ['error', 'warning', 'notice', 'info', 'debug'] as const;
+export type LogLevel = (typeof LOG_LEVELS)[number];
+
 export const CONFIG = dotEnvConvict({
 	app: {
 		env: {
@@ -37,8 +40,8 @@ export const CONFIG = dotEnvConvict({
 	log: {
 		level: {
 			doc: 'Log level',
-			format: ['error', 'warning', 'notice', 'info', 'debug'],
-			default: 'warning',
+			format: LOG_LEVELS,
+			default: 'warning' as LogLevel,
 			env: 'LOG_LEVEL',
 		},
 		format: {

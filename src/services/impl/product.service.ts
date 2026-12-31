@@ -43,7 +43,9 @@ export class ProductService {
 			}
 
 			case 'EXPIRATION': {
-				this.notificationService.sendExpirationNotification(productName, notification.expiryDate);
+				// The date is only missing on inconsistent data. It is passed as is: the notification contract must not change.
+				// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+				this.notificationService.sendExpirationNotification(productName, notification.expiryDate!);
 				break;
 			}
 		}
